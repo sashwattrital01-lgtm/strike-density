@@ -58,3 +58,7 @@ Append exact modules and schemas, data dates, refresh commands, actual metrics, 
 - **Verification**: `57` pytest tests passing (including `tests/test_source.py`), `ruff check .` clean, `ruff format --check .` clean, `python -m engine.build --verify` passing, `python ../work/studies-1228/audit.py --core` passing (`0.07s`).
 - **Limitations**: Risk-neutral only (not real-world odds or trading advice); American exercise & dividend effects cause raw parity DF > 1.0 on `76.67%` of surfaces (capped at `1.0`, median implied rate `0%`); short-dated DF noise inflates annualized implied rate (max `28.63%` on `2021-11-30|7`, `dte=6`); finite strike support with explicit tail mass & support-limited interval flags; fixed smoothing `lambda=1.0`; month-end subset only.
 - **Commit**: Recorded in `.ai/STATE.md` after committing on `feat/analytics`.
+
+## Service integration
+
+Verified dfe5594 with the FastAPI service on 28 December 2026. The 70 Python tests passed, including evidence checks against the installed engine. The service normalizes query inputs and tags each response with an identifier derived from the inputs and the result. CSV and PDF export routes share the same identifier. Run uv run --locked python -m pytest -q to verify the integration.
