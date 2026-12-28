@@ -1,0 +1,13 @@
+* text=auto eol=lf
+ *.png binary
+ *.jpg binary
+ *.jpeg binary
+ *.npz binary
+ *.npy binary
+ *.gz binary
+ *.pt binary
+ *.onnx binary
+ *.pkl binary
+ *.joblib binary
+ data/** -text whitespace=cr-at-eol
+ engine/artifacts/** -text whitespace=cr-at-eol
