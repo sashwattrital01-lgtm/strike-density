@@ -53,11 +53,9 @@ The second strike derivative of the call price, divided by the discount factor, 
 
 [Methods and provenance](docs/methods.md) describe the inputs, split, model assumptions, validation and limitations. To rebuild the evidence, read the source requirements first and then run `uv run --locked python -m engine.build`. A refresh may require network access and can change the reported results. Keep source licenses and attribution with any derivatives.
 
+### What to try
+
 Inspect the probability between two strikes and compare the option-implied curve with the reference distribution.
-
-On 30 June 2022 the fitted forward was $377.01 per share. The constrained fit repriced the option quotes with a root mean squared error of $0.0104 per share. The central 95% interval spanned about $109.91.
-
-The second strike derivative of the call price, divided by the discount factor, estimates a pricing density. Local sliders subtract cumulative probabilities on the fitted strike grid. Limited tail support and American exercise effects constrain interpretation.
 
 ## How the pieces connect
 
