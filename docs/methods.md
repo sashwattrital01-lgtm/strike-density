@@ -160,7 +160,7 @@ uv run --locked python -m engine.build --strict     # require raw archive (downl
 uv run --locked pytest -q
 uv run --locked ruff check .
 uv run --locked ruff format --check .
-uv run --locked python ../work/studies-1228/audit.py --core
+uv run --locked python verify_analysis.py --core
 ```
 
 Set `STRIKE_DENSITY_RAW` or pass `--raw <path>` to point at a verified copy of `spy-v1.zip`.

@@ -33,7 +33,7 @@ Append exact modules and schemas, data dates, refresh commands, actual metrics, 
 
  ## Integration checks
  
- Use branch `feat/analytics`. Keep the trained demo compact, CPU only, offline, and quick. Set `[tool.uv] package = false`. If PyTorch is necessary use a CPU wheel index with uv. Test `uv run --locked python ../work/studies-1228/audit.py --core`. Default and neighboring settings must have evidence and chart points. Expose density grid with strikes in `extra` and document the exact schema. Document source citations, dependencies and data rights. Only use permitted evidence for distribution. Supply original code and validation. Do not edit outside this repository, build UI, edit service.py, or publish.
+ Use branch `feat/analytics`. Keep the trained demo compact, CPU only, offline, and quick. Set `[tool.uv] package = false`. If PyTorch is necessary use a CPU wheel index with uv. Test `uv run --locked python verify_analysis.py --core`. Default and neighboring settings must have evidence and chart points. Expose density grid with strikes in `extra` and document the exact schema. Document source citations, dependencies and data rights. Only use permitted evidence for distribution. Supply original code and validation. Do not edit outside this repository, build UI, edit service.py, or publish.
  
  ## Module log
  
@@ -55,10 +55,14 @@ Append exact modules and schemas, data dates, refresh commands, actual metrics, 
   - Total mass `1.0` on all 180 surfaces (pre-normalization max error `4.44e-16`, zero slope violations below `-DF`, max left tail `0.6488%`, max right tail `1.8272%`).
   - Forward consistency gap `|F_implied - F|`: median `0.000039` $/share, max `0.000596` $/share.
 - **Refresh commands**: `uv sync --python 3.11`, `uv run --locked python -m engine.build --verify`, `uv run --locked python -m engine.build --offline`, `uv run --locked python -m engine.build --strict`.
-- **Verification**: `57` pytest tests passing (including `tests/test_source.py`), `ruff check .` clean, `ruff format --check .` clean, `python -m engine.build --verify` passing, `python ../work/studies-1228/audit.py --core` passing (`0.07s`).
+- **Verification**: `57` pytest tests passing (including `tests/test_source.py`), `ruff check .` clean, `ruff format --check .` clean, `python -m engine.build --verify` passing, `python verify_analysis.py --core` passing (`0.07s`).
 - **Limitations**: Risk-neutral only (not real-world odds or trading advice); American exercise & dividend effects cause raw parity DF > 1.0 on `76.67%` of surfaces (capped at `1.0`, median implied rate `0%`); short-dated DF noise inflates annualized implied rate (max `28.63%` on `2021-11-30|7`, `dte=6`); finite strike support with explicit tail mass & support-limited interval flags; fixed smoothing `lambda=1.0`; month-end subset only.
 - **Commit**: Recorded in `.ai/STATE.md` after committing on `feat/analytics`.
 
 ## Service integration
 
 Verified dfe5594 with the FastAPI service on 28 December 2026. The 70 Python tests passed, including evidence checks against the installed engine. The service normalizes query inputs and tags each response with an identifier derived from the inputs and the result. CSV and PDF export routes share the same identifier. Run uv run --locked python -m pytest -q to verify the integration.
+
+## Web release
+
+The React and TypeScript application lives in `web/src`. `Experience.tsx` implements the what options imply view. The dashboard reuses the service parameters in the URL and both downloads. The default response, alternative settings, phone widths, retry behavior and evidence table are exercised in `web/tests`. The release check passed 70 Python tests and 6 browser tests, including all 5 catalog controls. The original brief above records design intent. See [methods](docs/methods.md) for the implemented assumptions.
