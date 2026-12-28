@@ -37,4 +37,24 @@ Append exact modules and schemas, data dates, refresh commands, actual metrics, 
  
  ## Module log
  
- Add analytical handoff here.
+### Analytical base handoff (`feat/analytics`)
+
+- **Modules**:
+  - `engine/__init__.py` — exports `catalog()` and `analyze(params)` serving compact committed artifacts offline (no network, no request-time fitting, no `custom_routes` needed).
+  - `engine/core.py` — Black-76 pricing, lognormal PDF/CDF/quantile, put-call parity forward & discount-factor estimation (capped to `[0.95, 1.0]`), OTM call-equivalent quote filtering, NNLS convex/monotone decreasing piecewise-linear call curve and discrete Breeden-Litzenberger density/tail mass/CDF, lognormal baseline calibration, and deterministic interior holdout evaluation (`sorted quote index % 4 == 2`).
+  - `engine/source.py` — pinned Kaggle v1 archive (`kylegraupe/spy-daily-eod-options-quotes-2020-2022`, CC0, `spy_2020_2022.csv`, SHA-256 `33a7dc2dfe9dd7bd0f52f155e39511b4cf4ed2c1f91e23e9e8f54c1d486a1e5a`) streaming scanner and resilient downloader (timeouts, bounded retries, oversize check, SHA-256 validation, atomic replacement).
+  - `engine/build.py` — repeatable CLI `python -m engine.build` (`--verify`, `--offline`, `--strict`, `--raw`).
+  - `docs/methods.md` — exact math, data URL, CC0 license, `extra` schema, rebuild commands, and limitations.
+- **Committed compact artifacts** (`data/`, ~1.61 MB total, no raw files): `surfaces.npz`, `metadata.json`, `evaluation.json`, `eda.json` covering `36` month-end dates (`2020-01-31` to `2022-12-30`) × `5` target horizons (`7, 14, 30, 60, 90` days; realized DTE `6–92`) = `180` calibrated surfaces, `25,110` valid OTM call-equivalent quotes (`9,728` calls, `15,382` put-parity calls; `3,570` excluded from `28,680` selected expiry rows; `3,589,079` raw CSV rows across `758` trading dates scanned).
+- **Controls** (`catalog()["controls"]`): `date` (36 month-end selects, default `2022-06-30`), `horizon` (`7|14|30|60|90`, default `30`), `model` (`constrained|lognormal`, default `constrained`), `view` (`density|calls|cdf`, default `density`), `level` (range `80–99`, step `1`, unit `%`, default `95`).
+- **`extra` schema**: `date`, `expiry`, `target_days`, `dte`, `spot`, `forward`, `discount_factor`, `raw_parity_df`, `implied_rate_pct`, `sigma_lognormal`, `model`, `view`, `level`, `probability_above_forward_pct`, `support`, `density_grid` (`strikes[79]`, `constrained_density[79]`, `lognormal_density[79]`, `unit: "1/USD"`, `strike_unit: "USD per share"`), `cdf_grid` (`strikes[81]`, `constrained_cdf[81]`, `lognormal_cdf[81]`), `intervals`, `fit`, `tail_mass` (always constrained model tail mass; `metrics` and `intervals` switch with `model`), `forward_consistency` (always constrained implied vs parity forward; `metrics[2]` switches with `model`).
+- **Actual metrics** (`data/evaluation.json` / `data/eda.json`):
+  - Full-sample median RMSE (`$/share`): constrained `0.016146` vs lognormal `0.884951` (`97.78%` median improvement; constrained better on `180/180` surfaces).
+  - Holdout median RMSE (`$/share`): constrained `0.018685` vs lognormal `0.892117` (`97.075%` median improvement; constrained better on `180/180` surfaces).
+  - Median bid-ask spread containment: constrained `89.53%` vs lognormal `1.49%`.
+  - Total mass `1.0` on all 180 surfaces (pre-normalization max error `4.44e-16`, zero slope violations below `-DF`, max left tail `0.6488%`, max right tail `1.8272%`).
+  - Forward consistency gap `|F_implied - F|`: median `0.000039` $/share, max `0.000596` $/share.
+- **Refresh commands**: `uv sync --python 3.11`, `uv run --locked python -m engine.build --verify`, `uv run --locked python -m engine.build --offline`, `uv run --locked python -m engine.build --strict`.
+- **Verification**: `57` pytest tests passing (including `tests/test_source.py`), `ruff check .` clean, `ruff format --check .` clean, `python -m engine.build --verify` passing, `python ../work/studies-1228/audit.py --core` passing (`0.07s`).
+- **Limitations**: Risk-neutral only (not real-world odds or trading advice); American exercise & dividend effects cause raw parity DF > 1.0 on `76.67%` of surfaces (capped at `1.0`, median implied rate `0%`); short-dated DF noise inflates annualized implied rate (max `28.63%` on `2021-11-30|7`, `dte=6`); finite strike support with explicit tail mass & support-limited interval flags; fixed smoothing `lambda=1.0`; month-end subset only.
+- **Commit**: Recorded in `.ai/STATE.md` after committing on `feat/analytics`.

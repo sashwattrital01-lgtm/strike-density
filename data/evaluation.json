@@ -1,0 +1,108 @@
+{
+  "forward_consistency": {
+    "max_abs_forward_gap": 0.000596,
+    "median_abs_forward_gap": 3.9e-05
+  },
+  "full_sample": {
+    "constrained_better_fraction": 1.0,
+    "constrained_rmse": {
+      "count": 180,
+      "max": 0.148006,
+      "mean": 0.024974,
+      "median": 0.016146,
+      "min": 0.002392
+    },
+    "lognormal_rmse": {
+      "count": 180,
+      "max": 2.84745,
+      "mean": 1.01358,
+      "median": 0.884951,
+      "min": 0.073484
+    },
+    "median_rmse_improvement_pct": 97.78,
+    "surfaces": 180
+  },
+  "holdout": {
+    "by_horizon": [
+      {
+        "full_constrained_median_rmse": 0.010179,
+        "full_lognormal_median_rmse": 0.213933,
+        "holdout_constrained_better_fraction": 1.0,
+        "holdout_constrained_median_rmse": 0.013002,
+        "holdout_lognormal_median_rmse": 0.210163,
+        "horizon": 7,
+        "surfaces": 36
+      },
+      {
+        "full_constrained_median_rmse": 0.015782,
+        "full_lognormal_median_rmse": 0.430238,
+        "holdout_constrained_better_fraction": 1.0,
+        "holdout_constrained_median_rmse": 0.0185,
+        "holdout_lognormal_median_rmse": 0.436739,
+        "horizon": 14,
+        "surfaces": 36
+      },
+      {
+        "full_constrained_median_rmse": 0.019621,
+        "full_lognormal_median_rmse": 0.872495,
+        "holdout_constrained_better_fraction": 1.0,
+        "holdout_constrained_median_rmse": 0.023728,
+        "holdout_lognormal_median_rmse": 0.874142,
+        "horizon": 30,
+        "surfaces": 36
+      },
+      {
+        "full_constrained_median_rmse": 0.017276,
+        "full_lognormal_median_rmse": 1.266053,
+        "holdout_constrained_better_fraction": 1.0,
+        "holdout_constrained_median_rmse": 0.018052,
+        "holdout_lognormal_median_rmse": 1.274755,
+        "horizon": 60,
+        "surfaces": 36
+      },
+      {
+        "full_constrained_median_rmse": 0.021059,
+        "full_lognormal_median_rmse": 1.902077,
+        "holdout_constrained_better_fraction": 1.0,
+        "holdout_constrained_median_rmse": 0.0315,
+        "holdout_lognormal_median_rmse": 1.906893,
+        "horizon": 90,
+        "surfaces": 36
+      }
+    ],
+    "constrained_better_fraction": 1.0,
+    "constrained_rmse": {
+      "count": 180,
+      "max": 0.242886,
+      "mean": 0.032248,
+      "median": 0.018685,
+      "min": 0.003125
+    },
+    "lognormal_rmse": {
+      "count": 180,
+      "max": 2.855488,
+      "mean": 1.018871,
+      "median": 0.892117,
+      "min": 0.072639
+    },
+    "median_rmse_improvement_pct": 97.075,
+    "split": "deterministic interior split: sorted quote index % 4 == 2 held out; endpoints and remaining strikes are calibration only",
+    "surfaces": 180
+  },
+  "mass": {
+    "max_left_tail": 0.006488,
+    "max_right_tail": 0.018272,
+    "max_total_mass": 1.0,
+    "min_total_mass": 1.0
+  },
+  "provenance": {
+    "archive_sha256": "33a7dc2dfe9dd7bd0f52f155e39511b4cf4ed2c1f91e23e9e8f54c1d486a1e5a",
+    "date_rule": "last trading session of each calendar month",
+    "expiry_rule": "nearest listed expiry to target DTE, distinct within a date",
+    "forward_weight": 1.0,
+    "grid_points": 81,
+    "smoothing_lambda": 1.0,
+    "source_url": "https://www.kaggle.com/datasets/kylegraupe/spy-daily-eod-options-quotes-2020-2022"
+  },
+  "schema_version": 1
+}
